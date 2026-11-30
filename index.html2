@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chủ Tịch Hồ Chí Minh - Cuộc Đời Và Sự Nghiệp</title>
+    <!-- Font chữ tiếng Việt trang trọng -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #8B1E1E;
+            --dark-red: #5E1111;
+            --accent-gold: #C59B27;
+            --light-gold: #F5E6B8;
+            --bg-cream: #FAF7F2;
+            --bg-paper: #FFFDF9;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --border-color: #E2D6C1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG (HEADER) --- */
+        header {
+            background-color: var(--dark-red);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--light-gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span.star {
+            color: #FFD700;
+            font-size: 1.4rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #f8f1e5;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 6px 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #FFD700;
+            border-bottom-color: #FFD700;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--accent-gold);
+            color: var(--light-gold);
+            font-size: 1.3rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* --- 1. TRANG CHỦ (HERO BANNER) --- */
+        .hero {
+            background: radial-gradient(circle at center, #9E2323 0%, #560E0E 100%);
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px 90px;
+            position: relative;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--accent-gold);
+            color: var(--light-gold);
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .hero .years {
+            font-size: 1.3rem;
+            color: var(--light-gold);
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero blockquote {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: #fff;
+            padding: 20px 30px;
+            border-left: 3px solid var(--accent-gold);
+            border-right: 3px solid var(--accent-gold);
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #2b0909;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--accent-gold);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e5b83b;
+            border-color: #e5b83b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--light-gold);
+            color: var(--light-gold);
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #FFD700;
+            border-color: #FFD700;
+            transform: translateY(-2px);
+        }
+
+        /* --- CẤU TRÚC CHUNG CÁC PHẦN --- */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-alt {
+            background-color: var(--bg-paper);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .section-header .divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 0 auto 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* --- 2. TIỂU SỬ CỦA NGƯỜI --- */
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .bio-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .portrait-box {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(145deg, #e8dec8, #d5c5a3);
+            border: 2px solid var(--accent-gold);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: #5c4b28;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .portrait-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bio-info-list {
+            list-style: none;
+            font-size: 0.92rem;
+        }
+
+        .bio-info-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .bio-info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bio-info-list strong {
+            color: var(--primary-red);
+            display: inline-block;
+            width: 115px;
+        }
+
+        .bio-content h3 {
+            font-size: 1.65rem;
+            color: var(--dark-red);
+            margin-bottom: 15px;
+        }
+
+        .bio-content p {
+            margin-bottom: 16px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        .bio-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .highlight-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-red);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- 3. THEO CHÂN BÁC (DÒNG THỜI GIAN SỰ NGHIỆP) --- */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 35px;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            background: #fff;
+            padding: 24px 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 26px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--primary-red);
+            border: 3px solid var(--accent-gold);
+        }
+
+        .timeline-period {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.35rem;
+            color: var(--dark-red);
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: #333;
+            font-size: 0.98rem;
+        }
+
+        /* --- 4. NHỚ LỜI DI CHÚC (BÚT TÍCH & HÌNH ẢNH) --- */
+        .testament-box {
+            background: #FDF8EC;
+            border: 2px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 35px 40px;
+            margin-bottom: 45px;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(139, 30, 30, 0.06);
+        }
+
+        .testament-box h3 {
+            color: var(--primary-red);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .testament-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #3a2618;
+            line-height: 1.85;
+            text-align: justify;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .gallery-img-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #e7dcc6, #d4c3a1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            color: #5c4928;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .gallery-img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 16px;
+        }
+
+        .gallery-caption h4 {
+            color: var(--primary-red);
+            font-size: 1.05rem
